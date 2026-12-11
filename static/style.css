@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f1f5f9; color: #172033; font: 16px/1.6 system-ui, sans-serif; }
+.card { width: min(100%, 720px); padding: clamp(24px, 6vw, 52px); background: white; border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: 0 18px 50px #0f172a12; }
+.eyebrow { color: #52627a; font-size: .85rem; font-weight: 650; }
+h1 { margin: 12px 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; letter-spacing: -.04em; }
+.intro { max-width: 58ch; color: #52627a; }
+.notice { margin: 28px 0 18px; padding: 18px 20px; border: 1px solid #bfdbfe; border-radius: 12px; background: #eff6ff; }
+.notice h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.notice p, .placeholder p { margin: 0; }
+.placeholder { display: grid; gap: 18px; padding: 20px; border: 1px dashed #cbd5e1; border-radius: 12px; color: #52627a; }
+button { width: fit-content; padding: 11px 16px; border: 0; border-radius: 8px; background: #cbd5e1; color: #475569; font: inherit; }
+.team { margin: 26px 0 0; color: #52627a; font-size: .9rem; }
