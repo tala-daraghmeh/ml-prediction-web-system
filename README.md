@@ -6,7 +6,13 @@ A beginner-friendly Flask application scaffold for entering tabular data feature
 
 - **Course:** Fundamentals of Artificial Intelligence
 - **University:** An-Najah National University
-- **Team:** Tala Daraghmeh, Yazan Nasser, Bahaa Alshami
+- **Team:**
+
+| Name | University ID |
+|---|---|
+| Tala Daraghmeh | 12429337 |
+| Yazan Nasser | 12400750 |
+| Bahaa Alshami | 12428749 |
 
 ## Objectives
 

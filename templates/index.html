@@ -1,25 +1,246 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Predict with Regression</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeartCare | Heart Disease Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
+
 <body>
-  <main class="card">
-    <p class="eyebrow">Fundamentals of Artificial Intelligence · An-Najah National University</p>
-    <h1>Predict with Regression</h1>
-    <p class="intro">A simple Machine Learning web system for predictions from a trained regression or classification model.</p>
-    <section class="notice" aria-live="polite">
-      <h2>Project setup in progress</h2>
-      <p>{{ message }}</p>
-    </section>
-    <form class="placeholder" aria-label="Prediction form placeholder">
-      <p>Prediction inputs will appear here after the team selects a dataset, target, and features.</p>
-      <button type="button" disabled>Prediction form not configured</button>
-    </form>
-    <p class="team">Tala Daraghmeh · Yazan Nasser · Bahaa Alshami</p>
-  </main>
+
+    <header class="topbar">
+      
+       
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Prediction System
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div class="welcome-text">
+                <span class="eyebrow">MACHINE LEARNING APPLICATION</span>
+                <h1>Heart Disease<br><span>Prediction</span></h1>
+                <p>
+                    Enter the patient's health information to generate
+                    a prediction using our Logistic Regression model.
+                </p>
+            </div>
+
+            <div class="heart-illustration">
+                <div class="heart-circle">
+                    <span>♥</span>
+                </div>
+                <div class="pulse-line"></div>
+                <small>HEALTH • CARE • TECHNOLOGY</small>
+            </div>
+        </section>
+
+        <section class="form-card">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">PATIENT DATA</span>
+                    <h2>Patient Information</h2>
+                    <p>Complete all fields to continue.</p>
+                </div>
+
+                <div class="record-icon">✚</div>
+            </div>
+
+            <form method="POST" action="/">
+
+                <div class="form-section">
+                    <h3>01 / Basic Information</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age"
+                                   min="1" max="120" required
+                                   placeholder="Enter age">
+                        </div>
+
+                        <div class="field">
+                            <label for="sex">Sex</label>
+                            <select id="sex" name="sex" required>
+                                <option value="">Select sex</option>
+                                <option value="0">Female</option>
+                                <option value="1">Male</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="cp">Chest Pain Type</label>
+                            <select id="cp" name="cp" required>
+                                <option value="">Select type</option>
+                                <option value="0">Category 0</option>
+                                <option value="1">Category 1</option>
+                                <option value="2">Category 2</option>
+                                <option value="3">Category 3</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>02 / Vital Signs & Blood Tests</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="trestbps">Resting Blood Pressure</label>
+                            <input type="number" id="trestbps"
+                                   name="trestbps" min="1" required
+                                   placeholder="e.g. 120">
+                            <small>mm Hg</small>
+                        </div>
+
+                        <div class="field">
+                            <label for="chol">Serum Cholesterol</label>
+                            <input type="number" id="chol" name="chol"
+                                   min="1" required placeholder="e.g. 200">
+                            <small>mg/dl</small>
+                        </div>
+
+                        <div class="field">
+                            <label for="fbs">Fasting Blood Sugar</label>
+                            <select id="fbs" name="fbs" required>
+                                <option value="">Select</option>
+                                <option value="0">0 - No</option>
+                                <option value="1">1 - Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="restecg">Resting ECG</label>
+                            <select id="restecg" name="restecg" required>
+                                <option value="">Select category</option>
+                                <option value="0">Category 0</option>
+                                <option value="1">Category 1</option>
+                                <option value="2">Category 2</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="thalach">Maximum Heart Rate</label>
+                            <input type="number" id="thalach"
+                                   name="thalach" min="1" required
+                                   placeholder="e.g. 150">
+                            <small>Beats per minute</small>
+                        </div>
+
+                        <div class="field">
+                            <label for="exang">Exercise-Induced Angina</label>
+                            <select id="exang" name="exang" required>
+                                <option value="">Select</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>03 / Additional Medical Measurements</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="oldpeak">Oldpeak</label>
+                            <input type="number" id="oldpeak"
+                                   name="oldpeak" min="0" max="10"
+                                   step="0.1" required placeholder="e.g. 1.5">
+                        </div>
+
+                        <div class="field">
+                            <label for="slope">ST Segment Slope</label>
+                            <select id="slope" name="slope" required>
+                                <option value="">Select category</option>
+                                <option value="0">Category 0</option>
+                                <option value="1">Category 1</option>
+                                <option value="2">Category 2</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="ca">Number of Major Vessels (CA)</label>
+                            <select id="ca" name="ca" required>
+                                <option value="">Select number</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="thal">Thal</label>
+                            <select id="thal" name="thal" required>
+                                <option value="">Select category</option>
+                                <option value="0">Category 0</option>
+                                <option value="1">Category 1</option>
+                                <option value="2">Category 2</option>
+                                <option value="3">Category 3</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <p>All 13 features are required for prediction.</p>
+                    <button type="submit">
+                        <span>♥</span> Generate Prediction
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        {% if error %}
+        <section class="result-card error-card">
+            <h2>Something went wrong</h2>
+            <p>{{ error }}</p>
+        </section>
+        {% endif %}
+
+        {% if result %}
+        <section class="result-card {{ result.status }}">
+            <span class="section-label">MODEL PREDICTION</span>
+            <h2>{{ result.message }}</h2>
+            <p>
+                Predicted target class:
+                <strong>{{ result.class }}</strong>
+            </p>
+        
+        </section>
+        {% endif %}
+
+
+           
+            
+        </section>
+
+    </main>
+
+  
+
 </body>
 </html>

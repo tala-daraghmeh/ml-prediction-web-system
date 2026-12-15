@@ -1,25 +1,50 @@
-"""Reusable preprocessing helpers; configure columns after dataset selection."""
+
+"""Preprocessing utilities for the Heart Disease dataset."""
+
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-def build_preprocessor(numeric_features, categorical_features):
-    """Build preprocessing fitted only on training data when used in a Pipeline.
+NUMERIC_FEATURES = [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak"
+]
 
-    TODO: Choose feature columns and decide whether scaling is appropriate for
-    the selected model and dataset. Do not fit this object before the split.
-    """
+CATEGORICAL_FEATURES = [
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "ca",
+    "thal"
+]
+
+
+def build_preprocessor():
+
+    # preprocessing pipeline for numeric features
     numeric_pipeline = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler()),
+        ("scaler", StandardScaler())
     ])
+
+    # preprocessing pipeline for categorical features
     categorical_pipeline = Pipeline([
         ("imputer", SimpleImputer(strategy="most_frequent")),
-        ("encoder", OneHotEncoder(handle_unknown="ignore")),
+        ("onehot", OneHotEncoder(handle_unknown="ignore"))
     ])
-    return ColumnTransformer([
-        ("numeric", numeric_pipeline, numeric_features),
-        ("categorical", categorical_pipeline, categorical_features),
-    ], remainder="drop")
+
+
+    preprocessor = ColumnTransformer([
+        ("numeric", numeric_pipeline, NUMERIC_FEATURES),
+        ("categorical", categorical_pipeline, CATEGORICAL_FEATURES)
+    ])
+
+    return preprocessor

@@ -1,25 +1,120 @@
-"""Flask interface that remains usable before a model is configured."""
+
+"""Flask web application for Heart Disease prediction."""
+
 from pathlib import Path
+
 import joblib
-from flask import Flask, render_template
+import pandas as pd
+from flask import Flask, render_template, request
+
 
 app = Flask(__name__)
-MODEL_PATH = Path(__file__).resolve().parent / "models" / "model.joblib"
+
+ROOT = Path(__file__).resolve().parent
+MODEL_PATH = ROOT / "models" / "model.joblib"
+
+
+FEATURE_COLUMNS = [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal",
+]
+
+NUMERIC_FIELDS = [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+]
+
+CATEGORICAL_FIELDS = [
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "ca",
+    "thal",
+]
+
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    model_available = MODEL_PATH.exists()
-    message = ("Model is not configured yet. Select a dataset, train and save a model, "
-               "then define the matching input form before enabling predictions.")
-    model = None
-    if model_available:
+
+    result = None
+    error = None
+
+    if request.method == "POST":
+
+        if not MODEL_PATH.exists():
+            error = "The trained model was not found. Please train the model first."
+
+            return render_template(
+                "index.html",
+                result=result,
+                error=error
+            )
+
         try:
+            patient_data = {}
+
+            # read numeric values
+            for field in NUMERIC_FIELDS:
+                patient_data[field] = float(request.form[field])
+
+            # read categorical values
+            for field in CATEGORICAL_FIELDS:
+                patient_data[field] = int(request.form[field])
+
+            # create DataFrame with the same feature order used in training
+            input_data = pd.DataFrame(
+                [patient_data],
+                columns=FEATURE_COLUMNS
+            )
+
+            # load the trained pipeline
             model = joblib.load(MODEL_PATH)
-            message = "A model is present, but the dataset-specific input form still needs configuration."
-        except Exception:
-            model_available = False
-            message = "The model file could not be loaded. Retrain the model before using predictions."
-    return render_template("index.html", model_available=model_available, message=message)
+
+            # generate prediction
+            prediction = model.predict(input_data)[0]
+
+            if prediction == 1:
+                result = {
+                    "class": 1,
+                    "message": "The model predicts a positive result.",
+                    "status": "positive",
+                }
+            else:
+                result = {
+                    "class": 0,
+                    "message": "The model predicts a negative result.",
+                    "status": "negative",
+                }
+
+        except (ValueError, KeyError):
+            error = "Please enter valid values in all fields."
+
+        except Exception as e:
+            error = f"Prediction error: {e}"
+
+    return render_template(
+        "index.html",
+        result=result,
+        error=error
+    )
+
 
 if __name__ == "__main__":
     app.run(debug=True)
