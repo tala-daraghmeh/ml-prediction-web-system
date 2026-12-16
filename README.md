@@ -1,6 +1,6 @@
-# Predict with Regression: A Simple Machine Learning Web System
+# Predict with Regression: A Heart Disease Prediction Web System
 
-A beginner-friendly Flask application scaffold for entering tabular data features and receiving a prediction from a trained regression or binary classification model. The team has **not yet selected the dataset, target variable, features, or final model**. No training results or model are included.
+A machine learning web application that uses Logistic Regression to predict heart disease target classes based on user-provided health-related features. The system includes data preprocessing, model training, evaluation, and a Flask web interface for generating predictions.
 
 ## Project information
 
@@ -16,16 +16,31 @@ A beginner-friendly Flask application scaffold for entering tabular data feature
 
 ## Objectives
 
-- Select a real tabular dataset from Kaggle, UCI, or another reliable open source.
-- Explore and visualize the data, then handle missing values and encode categorical fields.
-- Scale numerical fields when appropriate and prevent data leakage by fitting preprocessing only on training data.
-- Split data into 70% training and 30% testing with `random_state=42`.
-- Train one suitable model: Linear Regression for numerical prediction or Logistic Regression for binary classification.
-- Evaluate with suitable metrics, save the complete preprocessing and model pipeline, and connect it to a Flask interface.
+- Work with a real-world tabular Heart Disease dataset.
+- Explore and inspect the dataset before model training.
+- Remove duplicate records to reduce the risk of identical records appearing in both training and testing sets.
+- Handle numerical and categorical features using appropriate preprocessing techniques.
+- Scale numerical features and encode categorical features.
+- Split the dataset into 70% training and 30% testing with `random_state=42`.
+- Train a Logistic Regression classification model.
+- Evaluate the model using accuracy, precision, recall, F1-score, and a confusion matrix.
+- Save the complete preprocessing and model pipeline.
+- Integrate the trained model into a Flask web application that accepts user inputs and displays prediction results.
 
-## Requirements
+## Dataset
 
-Python 3.9 or newer is recommended. Install packages listed in `requirements.txt`.
+- **Dataset:** Heart Disease dataset.
+- **File:** `data/dataset.csv`
+- **Original shape:** 1025 rows and 14 columns.
+- **Shape after removing duplicates:** 302 rows and 14 columns.
+- **Target variable:** `target`
+- **Input features:** 13 features.
+
+The dataset contains the following features:
+
+`age`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, and `thal`.
+
+The target variable is used for binary classification.
 
 ## Technologies
 
@@ -35,13 +50,21 @@ Python, Flask, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, and joblib.
 
 ```text
 ml-prediction-web-system/
-├── data/                 # Place the selected dataset here (not committed)
-├── notebooks/            # Exploration and visualizations
-├── src/                  # Preprocessing and training workflow
-├── models/               # Saved pipeline (not committed)
-├── templates/            # Flask HTML template
-├── static/               # CSS styles
-├── slides/               # Presentation materials
+├── data/
+│   └── dataset.csv
+├── models/
+│   └── model.joblib
+├── notebooks/
+│   └── 01_data_exploration.ipynb
+├── src/
+│   ├── inspect_data.py
+│   ├── preprocessing.py
+│   └── train.py
+├── static/
+│   └── style.css
+├── templates/
+│   └── index.html
+├── slides/
 ├── app.py
 ├── requirements.txt
 ├── .gitignore
@@ -50,33 +73,100 @@ ml-prediction-web-system/
 
 ## Installation
 
+Python 3.10 or newer is recommended.
+
+1. Clone the repository:
+
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+git clone https://github.com/tala-daraghmeh/ml-prediction-web-system.git
+cd ml-prediction-web-system
+```
+
+2. Install the required packages:
+
+```bash
 pip install -r requirements.txt
 ```
 
 ## Run the web application
 
+Make sure the trained model exists at `models/model.joblib`.
+
+Run:
+
 ```bash
 python app.py
 ```
 
-Open the local address printed by Flask. The app starts without a trained model and explains that setup is pending. The prediction form stays a placeholder until feature names and input handling are selected.
+Open the local address:
 
-## Prepare and train
+```text
+http://127.0.0.1:5000
+```
 
-1. Agree on a dataset and put a CSV at `data/dataset.csv` (or update `DATA_PATH` in `src/train.py`).
-2. Inspect the data and decide the target, feature columns, task type, and any dataset-specific cleaning.
-3. Complete the TODOs in `src/train.py`; keep preprocessing inside the scikit-learn pipeline so it learns from the training split only.
-4. Run `python -m src.train`. The script uses a 70/30 split with seed 42, prints metrics, and saves the complete pipeline to `models/model.joblib`.
-5. Configure matching form fields and prediction handling in the Flask app after the feature set is known.
+Enter the required 13 feature values and submit the form to receive a prediction from the trained model.
 
-## Evaluation methods
+## Data preprocessing and model training
 
-For regression, the scaffold reports MAE, RMSE, and R². For classification, it reports accuracy and a classification report (precision, recall, and F1). Select and interpret metrics appropriate to the eventual dataset and task. No scores are available yet.
+The preprocessing workflow is implemented in `src/preprocessing.py`.
 
-## Remaining project decisions
+- Numerical features are handled using median imputation and StandardScaler.
+- Categorical features are handled using most-frequent imputation and OneHotEncoder.
+- A ColumnTransformer applies the appropriate preprocessing to each feature group.
+- Preprocessing and Logistic Regression are combined into a single scikit-learn Pipeline.
 
-Dataset source and file, target variable, input features and their types, task type, final estimator, dataset-specific exploration/cleaning, and web form/prediction behavior remain TODOs for the team.
+To inspect the dataset, run:
+
+```bash
+python src/inspect_data.py
+```
+
+To train and evaluate the model, run:
+
+```bash
+python -m src.train
+```
+
+The training script removes duplicate records, separates the features from the target, and splits the data into training and testing sets using a 70/30 ratio.
+
+The trained preprocessing and model pipeline is saved to:
+
+```text
+models/model.joblib
+```
+
+## Model evaluation
+
+The Logistic Regression model was evaluated on the test set using the following metrics:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 85.71% |
+| Precision (Class 0) | 0.84 |
+| Recall (Class 0) | 0.86 |
+| F1-score (Class 0) | 0.85 |
+| Precision (Class 1) | 0.88 |
+| Recall (Class 1) | 0.86 |
+| F1-score (Class 1) | 0.87 |
+
+**Confusion Matrix:**
+
+```text
+[[36  6]
+ [ 7 42]]
+```
+
+The test set contained 91 records, and the model correctly classified 78 of them.
+
+## Web application
+
+The Flask application provides a web interface for entering the 13 input features.
+
+The application:
+1. Receives the user's input through an HTML form.
+2. Converts the input into a pandas DataFrame.
+3. Loads the saved preprocessing and model pipeline.
+4. Generates a prediction using Logistic Regression.
+5. Displays the predicted target class on the webpage.
+
+This project is developed for educational purposes as part of the Fundamentals of Artificial Intelligence course.
