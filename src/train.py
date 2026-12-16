@@ -1,6 +1,4 @@
 
-"""Training workflow for the Heart Disease classification project."""
-
 from pathlib import Path
 import joblib
 import pandas as pd
@@ -24,24 +22,19 @@ MODEL_PATH = ROOT / "models" / "model.joblib"
 
 def main():
 
-    # check if the dataset exists
     if not DATA_PATH.exists():
         raise FileNotFoundError(f"Dataset not found: {DATA_PATH}")
 
-    # load dataset
     df = pd.read_csv(DATA_PATH)
 
-    # remove duplicate records
     df = df.drop_duplicates()
 
     print("Dataset shape after removing duplicates:", df.shape)
 
-    # separate features and target
     target = "target"
     X = df.drop(columns=[target])
     y = df[target]
 
-    # split data into training and testing sets
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -50,25 +43,19 @@ def main():
         stratify=y
     )
 
-    # build preprocessing pipeline
     preprocessor = build_preprocessor()
 
-    # create Logistic Regression model
     estimator = LogisticRegression(max_iter=1000)
 
-    # combine preprocessing and model into one pipeline
     pipeline = Pipeline([
         ("preprocessor", preprocessor),
         ("model", estimator)
     ])
 
-    # train the model
     pipeline.fit(X_train, y_train)
 
-    # make predictions
     predictions = pipeline.predict(X_test)
 
-    # evaluate the model
     print("\nModel Evaluation")
     print("----------------")
 
@@ -80,7 +67,6 @@ def main():
     print("\nConfusion Matrix:")
     print(confusion_matrix(y_test, predictions))
 
-    # save the trained pipeline
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipeline, MODEL_PATH)
 
@@ -89,3 +75,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
