@@ -30,6 +30,7 @@ A machine learning web application that uses Logistic Regression to predict hear
 ## Dataset
 
 - **Dataset:** Heart Disease dataset.
+- **Source:** Kaggle.
 - **File:** `data/dataset.csv`
 - **Original shape:** 1025 rows and 14 columns.
 - **Shape after removing duplicates:** 302 rows and 14 columns.
