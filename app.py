@@ -93,13 +93,13 @@ def index():
             if prediction == 1:
                 result = {
                     "class": 1,
-                    "message": "The model predicts a positive result.",
+                    "message": "Heart disease",
                     "status": "positive",
                 }
             else:
                 result = {
                     "class": 0,
-                    "message": "The model predicts a negative result.",
+                    "message": "No heart disease",
                     "status": "negative",
                 }
 
